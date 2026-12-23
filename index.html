@@ -16,13 +16,30 @@
 .wrap{@apply max-w-7xl mx-auto px-4 sm:px-8}
 .field{@apply w-full border border-line bg-white px-3 py-3 text-sm focus:outline-ink}
 dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg-black/70}
+.hero{background:radial-gradient(60% 70% at 80% 20%,rgba(201,176,142,.35),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(120,113,108,.35),transparent 70%),linear-gradient(135deg,#0c0c0c,#1c1917 55%,#2b2621);background-size:160% 160%;animation:drift 14s ease-in-out infinite alternate}
+.shine{background:linear-gradient(100deg,#FAF9F6 30%,#c9b08e 50%,#FAF9F6 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.rise{animation:rise .9s both}
+.look{@apply absolute w-[46%] aspect-[4/5] object-cover shadow-2xl border border-white/10;animation:float 7s ease-in-out infinite}
+.track{display:flex;width:max-content;animation:slide 30s linear infinite}
+#grid>button{animation:rise .7s both}
+#grid>button:nth-child(even){animation-delay:.12s}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+header{backdrop-filter:blur(12px)}
+.btn:hover{transform:translateY(-2px)}
+@keyframes drift{to{background-position:100% 100%}}
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="bg-paper text-ink font-sans">
 
 <div class="bg-ink text-paper text-center text-xs px-4 py-2">Visual Catalog • DM @featherlight_bd or Message on Facebook to Order • Bulk &amp; Club Inquiries Open</div>
 
-<header class="sticky top-0 z-30 bg-paper border-b border-line">
+<header class="sticky top-0 z-30 bg-paper/80 border-b border-line">
   <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
     <a href="#" class="wide text-xl font-extrabold">FEATHERLIGHT</a>
     <nav class="order-3 md:order-none w-full md:w-auto flex gap-6 overflow-x-auto pt-3 md:pt-0 text-sm whitespace-nowrap">
@@ -32,16 +49,31 @@ dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg
   </div>
 </header>
 
-<section class="relative min-h-[78vh] flex items-end bg-ink text-paper">
-  <img id="hero" alt="Featherlight BD editorial look" class="absolute inset-0 w-full h-full object-cover opacity-70">
-  <div class="wrap relative w-full py-12">
-    <h1 class="wide text-4xl sm:text-6xl font-extrabold max-w-3xl">Celebrating casual elegance in every thread. Bangladesh</h1>
-    <p class="mt-4 max-w-md">Easy pieces for campus days and late adda. Browse the looks, then message us for the one you want.</p>
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a href="#lookbook" class="btn !bg-paper text-ink !border-paper">Explore Lookbook</a>
-      <a href="#bulk" class="btn !border-paper">Bulk / Custom Orders</a>
+<section class="hero overflow-hidden text-paper">
+  <div class="wrap grid md:grid-cols-2 items-center gap-10 py-16 md:min-h-[82vh]">
+    <div class="rise">
+      <p class="text-sm mb-4 text-[#c9b08e]">Featherlight BD · Streetwear from Bangladesh</p>
+      <h1 class="shine wide text-4xl sm:text-6xl font-extrabold leading-tight">Celebrating casual elegance in every thread. Bangladesh</h1>
+      <p class="mt-5 max-w-md text-stone-300">Easy pieces for campus days and late adda. Browse the looks, then message us for the one you want.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#lookbook" class="btn !bg-paper text-ink !border-paper">Explore Lookbook</a>
+        <a href="#bulk" class="btn !border-paper">Bulk / Custom Orders</a>
+      </div>
+    </div>
+    <div class="rise relative aspect-square w-full max-w-lg mx-auto">
+      <img data-hero="Freedom Graphic Tee" alt="Freedom Graphic Tee" class="look left-0 top-[8%] -rotate-6">
+      <img data-hero="Glory Hoodie" alt="Glory Hoodie" class="look right-0 top-0 rotate-6" style="animation-delay:-2s">
+      <img data-hero="Acid Wash Black Tee" alt="Acid Wash Black Tee" class="look left-[27%] bottom-0" style="animation-delay:-4s">
     </div>
   </div>
+</section>
+
+<div class="overflow-hidden bg-ink text-paper border-y border-white/10 py-4" aria-hidden="true"><div class="track wide text-lg font-bold whitespace-nowrap" id="ticker"></div></div>
+
+<section class="reveal wrap grid sm:grid-cols-3 gap-4 pt-12">
+  <div class="p-6 bg-gradient-to-br from-white to-stone-200 border border-line"><h3 class="wide font-extrabold">1. Pick a piece</h3><p class="mt-2 text-sm">Browse the lookbook and open any look.</p></div>
+  <div class="p-6 bg-gradient-to-br from-white to-stone-200 border border-line"><h3 class="wide font-extrabold">2. Message us</h3><p class="mt-2 text-sm">Send the name on Instagram or Facebook.</p></div>
+  <div class="p-6 bg-gradient-to-br from-white to-stone-200 border border-line"><h3 class="wide font-extrabold">3. Confirm the details</h3><p class="mt-2 text-sm">We reply with availability and next steps.</p></div>
 </section>
 
 <section id="stock" class="wrap pt-12">
@@ -93,7 +125,7 @@ dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg
   <div id="strip" tabindex="0" aria-label="Customer photo gallery" class="flex overflow-x-auto"></div>
 </section>
 
-<footer class="bg-ink text-paper py-10">
+<footer class="bg-gradient-to-b from-ink to-stone-900 text-paper py-10">
   <div class="wrap space-y-3 text-sm">
     <p class="wide text-xl font-extrabold">FEATHERLIGHT</p>
     <p>Celebrating casual elegance in every thread. Bangladesh</p>
@@ -102,8 +134,7 @@ dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg
       <a href="https://instagram.com/featherlightbd_community_" target="_blank" rel="noopener">@featherlightbd_community_</a>
       <a data-fb target="_blank" rel="noopener">Facebook</a>
     </p>
-    <p class="opacity-70">© <span id="year"></span> Featherlight BD</p>
-    <p class="border-t border-white/20 pt-4 text-center">Founded by <a href="https://shrabonshuvo.live" target="_blank" rel="noopener" class="underline font-semibold">Shrabon Shuvo</a></p>
+    <p class="border-t border-white/20 pt-4">© <span id="year"></span> Featherlight BD · Founded by <a href="https://shrabonshuvo.live" target="_blank" rel="noopener" class="underline font-semibold">Shrabon Shuvo</a></p>
   </div>
 </footer>
 
@@ -143,8 +174,8 @@ const FACEBOOK  = "https://facebook.com/YOUR_PAGE"; // replace with your real pa
 const ph = (text, w = 800, h = 1000, bg = "2b2b2b") => `https://placehold.co/${w}x${h}/${bg}/FAF9F6?text=${encodeURIComponent(text)}`;
 
 // PHOTOS: upload them to the same GitHub folder as index.html.
-// Hero: hero.jpg | Pieces: exact title, e.g. "Monsoon Graphic Tee.jpg"
-// Worked With: work1 to work5 | Family: family1 to family6
+// Pieces: exact title, e.g. "Monsoon Graphic Tee.jpg"
+// Worked With: work1 to work5 | Family: family1 to family10
 const EXT = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
 function setPhoto(img, name, w = 800, h = 1000) {
   let i = 0;
@@ -167,12 +198,11 @@ const CATALOG = [
   {name:"Fly Risely Hoodie",   status:"stock-out", note:"Feel free to fly.", fabric:"Add fabric and weight here."}
 ];
 // Add more names here to show more photos
-const GALLERY = ["family1","family2","family3","family4","family5","family6"];
+const GALLERY = ["family1","family2","family3","family4","family5","family6","family7","family8","family9","family10"];
 const WORKED = ["work1","work2","work3","work4","work5"];
 /* ===================== */
 
 const $ = id => document.getElementById(id);
-setPhoto($("hero"), "hero", 1600, 1000);
 $("year").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM);
 document.querySelectorAll("[data-fb]").forEach(a => a.href = FACEBOOK);
@@ -201,6 +231,11 @@ function bar(el, options, get, set) {
 }
 bar($("statusBar"), [["all","All Pieces"],["in-stock","In Stock"],["stock-out","Stock Out"]], () => status, v => status = v);
 render();
+
+document.querySelectorAll("[data-hero]").forEach(i => setPhoto(i, i.dataset.hero));
+$("ticker").innerHTML = "<span>Graphic Tees ✦ Hoodies ✦ Sweatshirts ✦ Club Orders ✦ Heat Press ✦&nbsp;</span>".repeat(8);
+const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); seen.unobserve(e.target); } }));
+document.querySelectorAll("#stock, #bulk, #worked, #gallery, .reveal").forEach(el => { el.classList.add("reveal"); seen.observe(el); });
 
 $("grid").onclick = e => {
   const card = e.target.closest("[data-i]"); if (!card) return;
