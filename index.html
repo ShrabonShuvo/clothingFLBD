@@ -83,13 +83,13 @@ dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg
   </div>
 </section>
 
-<section id="worked" class="py-16 border-b border-line">
-  <h2 class="wrap wide text-3xl font-extrabold mb-6">Worked With</h2>
+<section id="worked" class="py-10 border-b border-line">
+  <h2 class="wrap wide text-xl font-extrabold mb-4">Worked With</h2>
   <div id="workedStrip" tabindex="0" aria-label="Worked With photos" class="flex overflow-x-auto"></div>
 </section>
 
-<section id="gallery" class="py-16">
-  <h2 class="wrap wide text-3xl font-extrabold mb-6">Featherlight Family</h2>
+<section id="gallery" class="py-10">
+  <h2 class="wrap wide text-xl font-extrabold mb-4">Featherlight Family</h2>
   <div id="strip" tabindex="0" aria-label="Customer photo gallery" class="flex overflow-x-auto"></div>
 </section>
 
@@ -103,6 +103,7 @@ dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg
       <a data-fb target="_blank" rel="noopener">Facebook</a>
     </p>
     <p class="opacity-70">© <span id="year"></span> Featherlight BD</p>
+    <p class="border-t border-white/20 pt-4 text-center">Founded by <a href="https://shrabonshuvo.live" target="_blank" rel="noopener" class="underline font-semibold">Shrabon Shuvo</a></p>
   </div>
 </footer>
 
@@ -140,33 +141,38 @@ dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg
 const INSTAGRAM = "https://instagram.com/featherlight_bd";
 const FACEBOOK  = "https://facebook.com/YOUR_PAGE"; // replace with your real page link
 const ph = (text, w = 800, h = 1000, bg = "2b2b2b") => `https://placehold.co/${w}x${h}/${bg}/FAF9F6?text=${encodeURIComponent(text)}`;
-const HERO = ph("Hero model shot", 1600, 1000, "111111");
 
-// status: "in-stock" or "stock-out". img: swap ph(...) for "your-photo-url"
+// PHOTOS: upload them to the same GitHub folder as index.html.
+// Hero: hero.jpg | Pieces: exact title, e.g. "Monsoon Graphic Tee.jpg"
+// Worked With: work1 to work5 | Family: family1 to family6
+const EXT = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
+function setPhoto(img, name, w = 800, h = 1000) {
+  let i = 0;
+  const url = () => encodeURIComponent(name) + "." + EXT[i];
+  img.onerror = () => {
+    if (++i < EXT.length) img.src = url();
+    else { img.onerror = null; img.src = ph(name, w, h); } // placeholder until uploaded
+  };
+  img.src = url();
+}
+// status: "in-stock" or "stock-out". If you change a name, rename its photo to match.
 const CATALOG = [
-  {name:"Monsoon Graphic Tee", status:"in-stock",   img:ph("Monsoon Tee"),     note:"Rain-day mood, relaxed fit.", fabric:"Add fabric and print details here."},
-  {name:"Old Town Tee",        status:"stock-out",   img:ph("Old Town Tee"),    note:"City streets on soft black.", fabric:"Add fabric and print details here."},
-  {name:"Night Shift Hoodie",  status:"in-stock",img:ph("Night Hoodie"),    note:"Roomy layer for winter adda.", fabric:"Add fabric and weight here."},
-  {name:"Fog Fleece Sweatshirt",status:"in-stock",img:ph("Fog Fleece"),      note:"Quiet, soft and easy.", fabric:"Add fabric and weight here."},
-  {name:"Plain Black Tee",     status:"in-stock", img:ph("Black Tee"),       note:"The one that goes with everything.", fabric:"Add fabric details here."},
-  {name:"Off-White Tee",       status:"in-stock", img:ph("Off-White Tee"),   note:"Clean and unfussy.", fabric:"Add fabric details here."},
-  {name:"Crimson Mark Tee",    status:"stock-out",   img:ph("Crimson Tee"),     note:"A small hit of red.", fabric:"Add fabric and print details here."},
-  {name:"Campus Zip Hoodie",   status:"stock-out",img:ph("Zip Hoodie"),      note:"Lecture hall to tong stall.", fabric:"Add fabric and weight here."}
+  {name:"Monsoon Graphic Tee", status:"in-stock", note:"Rain-day mood, relaxed fit.", fabric:"Add fabric and print details here."},
+  {name:"Old Town Tee",        status:"stock-out", note:"City streets on soft black.", fabric:"Add fabric and print details here."},
+  {name:"Night Shift Hoodie",  status:"in-stock", note:"Roomy layer for winter adda.", fabric:"Add fabric and weight here."},
+  {name:"Fog Fleece Sweatshirt",status:"in-stock", note:"Quiet, soft and easy.", fabric:"Add fabric and weight here."},
+  {name:"Plain Black Tee",     status:"in-stock", note:"The one that goes with everything.", fabric:"Add fabric details here."},
+  {name:"Off-White Tee",       status:"in-stock", note:"Clean and unfussy.", fabric:"Add fabric details here."},
+  {name:"Crimson Mark Tee",    status:"stock-out", note:"A small hit of red.", fabric:"Add fabric and print details here."},
+  {name:"Campus Zip Hoodie",   status:"stock-out", note:"Lecture hall to tong stall.", fabric:"Add fabric and weight here."}
 ];
-// Replace each with a real photo URL
-const GALLERY = ["Customer photo","Fit check","Packaging","Behind the scenes","Fit check 2","Heat press"].map(t => ({img:ph(t,600,750), alt:t}));
-// Worked With: replace each ph(...) with your own photo link or file name, e.g. "work1.jpg"
-const WORKED = [
-  {img: ph("Photo 1",600,750), alt:"Worked with 1"},
-  {img: ph("Photo 2",600,750), alt:"Worked with 2"},
-  {img: ph("Photo 3",600,750), alt:"Worked with 3"},
-  {img: ph("Photo 4",600,750), alt:"Worked with 4"},
-  {img: ph("Photo 5",600,750), alt:"Worked with 5"}
-];
+// Add more names here to show more photos
+const GALLERY = ["family1","family2","family3","family4","family5","family6"];
+const WORKED = ["work1","work2","work3","work4","work5"];
 /* ===================== */
 
 const $ = id => document.getElementById(id);
-$("hero").src = HERO;
+setPhoto($("hero"), "hero", 1600, 1000);
 $("year").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM);
 document.querySelectorAll("[data-fb]").forEach(a => a.href = FACEBOOK);
@@ -180,9 +186,10 @@ function render() {
   const list = CATALOG.filter(p => (status === "all" || p.status === status));
   $("grid").innerHTML = list.map(p => `
     <button class="group text-left" data-i="${CATALOG.indexOf(p)}">
-      <div class="overflow-hidden aspect-[4/5]"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105"></div>
+      <div class="overflow-hidden aspect-[4/5]"><img data-photo="${p.name}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105"></div>
       <h3 class="mt-3 mb-1 font-bold">${p.name}</h3>${badge(p.status)}<p class="mt-1 text-sm text-neutral-600 truncate">${p.note}</p>
     </button>`).join("");
+  $("grid").querySelectorAll("img").forEach(i => setPhoto(i, i.dataset.photo));
   $("empty").classList.toggle("hidden", list.length > 0);
 }
 function bar(el, options, get, set) {
@@ -198,7 +205,7 @@ render();
 $("grid").onclick = e => {
   const card = e.target.closest("[data-i]"); if (!card) return;
   const p = CATALOG[card.dataset.i];
-  $("mImg").src = p.img; $("mImg").alt = p.name;
+  setPhoto($("mImg"), p.name); $("mImg").alt = p.name;
   $("mTitle").textContent = p.name; $("mBadge").innerHTML = badge(p.status);
   $("mNote").textContent = p.note; $("mFabric").textContent = p.fabric;
   $("fbMsg").value = `Hi Featherlight BD, interested in ${p.name}`;
@@ -219,8 +226,10 @@ $("bulkForm").onsubmit = e => {
 };
 
 // Auto-scrolling strips: two identical copies make a seamless loop
-function scroller(strip, items) {
-  strip.innerHTML = [...items, ...items].map(g => `<img src="${g.img}" alt="${g.alt}" class="w-56 sm:w-72 aspect-[4/5] object-cover shrink-0 mr-3">`).join("");
+function scroller(strip, names, look, w, h) {
+  const half = Array(Math.ceil(16 / names.length)).fill(names).flat(); // wide enough to loop
+  strip.innerHTML = [...half, ...half].map(n => `<img data-photo="${n}" alt="${n}" class="${look} object-cover shrink-0">`).join("");
+  strip.querySelectorAll("img").forEach(i => setPhoto(i, i.dataset.photo, w, h));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let hover = false, pos = 0, last = 0;
   ["mouseenter","focus","touchstart"].forEach(ev => strip.addEventListener(ev, () => hover = true, {passive:true}));
@@ -237,8 +246,8 @@ function scroller(strip, items) {
     requestAnimationFrame(tick);
   });
 }
-scroller($("workedStrip"), WORKED);
-scroller($("strip"), GALLERY);
+scroller($("workedStrip"), WORKED, "w-24 sm:w-28 aspect-square rounded-full mr-4", 600, 600);
+scroller($("strip"), GALLERY, "w-36 sm:w-44 aspect-[4/5] mr-3", 600, 750);
 </script>
 </body>
 </html>
