@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Featherlight BD — Lookbook</title>
+<meta name="description" content="Celebrating casual elegance in every thread. Bangladesh">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{paper:'#FAF9F6',ink:'#111111',line:'#E5E5E5',crimson:'#991B1B'},fontFamily:{sans:['Archivo','system-ui','sans-serif']}}}}</script>
+<style type="text/tailwindcss">
+.wide{font-stretch:125%;letter-spacing:-.02em}
+.btn{@apply inline-block px-5 py-3 text-sm font-semibold border border-ink transition hover:opacity-70}
+.solid{@apply bg-ink text-paper}
+.chip{@apply px-4 py-2 text-sm border border-line whitespace-nowrap aria-pressed:bg-ink aria-pressed:text-paper}
+.wrap{@apply max-w-7xl mx-auto px-4 sm:px-8}
+.field{@apply w-full border border-line bg-white px-3 py-3 text-sm focus:outline-ink}
+dialog{@apply bg-paper text-ink p-0 w-[min(94vw,56rem)] max-h-[90vh] backdrop:bg-black/70}
+</style>
+</head>
+<body class="bg-paper text-ink font-sans">
+
+<div class="bg-ink text-paper text-center text-xs px-4 py-2">Visual Catalog • DM @featherlight_bd or Message on Facebook to Order • Bulk &amp; Club Inquiries Open</div>
+
+<header class="sticky top-0 z-30 bg-paper border-b border-line">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-4 py-3">
+    <a href="#" class="wide text-xl font-extrabold">FEATHERLIGHT</a>
+    <nav class="order-3 md:order-none w-full md:w-auto flex gap-6 overflow-x-auto pt-3 md:pt-0 text-sm whitespace-nowrap">
+      <a href="#lookbook">Lookbook</a><a href="#stock">Stock Status</a><a href="#bulk">Bulk Orders</a><a href="#worked">Worked With</a><a href="#gallery">Gallery</a>
+    </nav>
+    <button class="btn solid !py-2" onclick="chooser.showModal()">DM to Order</button>
+  </div>
+</header>
+
+<section class="relative min-h-[78vh] flex items-end bg-ink text-paper">
+  <img id="hero" alt="Featherlight BD editorial look" class="absolute inset-0 w-full h-full object-cover opacity-70">
+  <div class="wrap relative w-full py-12">
+    <h1 class="wide text-4xl sm:text-6xl font-extrabold max-w-3xl">Celebrating casual elegance in every thread. Bangladesh</h1>
+    <p class="mt-4 max-w-md">Easy pieces for campus days and late adda. Browse the looks, then message us for the one you want.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#lookbook" class="btn !bg-paper text-ink !border-paper">Explore Lookbook</a>
+      <a href="#bulk" class="btn !border-paper">Bulk / Custom Orders</a>
+    </div>
+  </div>
+</section>
+
+<section id="stock" class="wrap pt-12">
+  <h2 class="wide text-3xl font-extrabold mb-5">Stock status</h2>
+  <div id="statusBar" class="flex gap-2 overflow-x-auto pb-2"></div>
+</section>
+
+<section id="lookbook" class="wrap py-8">
+  <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-5"></div>
+  <p id="empty" class="hidden py-12 text-center">No pieces match these filters. Try “All Pieces”.</p>
+</section>
+
+<section id="bulk" class="border-y border-line py-16">
+  <div class="wrap grid md:grid-cols-2 gap-10">
+    <div>
+      <h2 class="wide text-3xl font-extrabold">Bulk &amp; institutional orders</h2>
+      <p class="mt-4 max-w-md">Tees for your club, university batch or event, made around your design.</p>
+      <h3 class="mt-6 font-bold">Custom club and university tees</h3>
+      <p class="max-w-md text-sm">Send your logo, colours and headcount.</p>
+      <h3 class="mt-4 font-bold">Heat-press work</h3>
+      <p class="max-w-md text-sm">Names, numbers and graphics pressed onto your garments.</p>
+    </div>
+    <form id="bulkForm" class="space-y-3">
+      <input class="field" name="Organization" placeholder="Organization" aria-label="Organization" required>
+      <input class="field" name="Quantity" type="number" min="1" placeholder="Quantity" aria-label="Quantity" required>
+      <select class="field" name="Item type" aria-label="Item type"><option>T-shirts</option><option>Hoodies</option><option>Sweatshirts</option><option>Heat-press only</option><option>Other</option></select>
+      <label class="block text-sm">Deadline<input class="field" name="Deadline" type="date" required></label>
+      <input class="field" name="WhatsApp/Phone" type="tel" placeholder="WhatsApp / Phone" aria-label="WhatsApp or phone" required>
+      <button class="btn solid w-full">Create inquiry message</button>
+      <div id="result" class="hidden space-y-2">
+        <textarea id="bulkMsg" class="field" rows="7" aria-label="Your inquiry message"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn solid" onclick="copy(bulkMsg.value,this)">Copy message</button>
+          <a class="btn" data-ig target="_blank" rel="noopener">Open Instagram</a>
+          <a class="btn" data-fb target="_blank" rel="noopener">Open Facebook</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="worked" class="py-16 border-b border-line">
+  <h2 class="wrap wide text-3xl font-extrabold mb-6">Worked With</h2>
+  <div id="workedStrip" tabindex="0" aria-label="Worked With photos" class="flex overflow-x-auto"></div>
+</section>
+
+<section id="gallery" class="py-16">
+  <h2 class="wrap wide text-3xl font-extrabold mb-6">Featherlight Family</h2>
+  <div id="strip" tabindex="0" aria-label="Customer photo gallery" class="flex overflow-x-auto"></div>
+</section>
+
+<footer class="bg-ink text-paper py-10">
+  <div class="wrap space-y-3 text-sm">
+    <p class="wide text-xl font-extrabold">FEATHERLIGHT</p>
+    <p>Celebrating casual elegance in every thread. Bangladesh</p>
+    <p class="flex flex-wrap gap-5 underline">
+      <a data-ig target="_blank" rel="noopener">@featherlight_bd</a>
+      <a href="https://instagram.com/featherlightbd_community_" target="_blank" rel="noopener">@featherlightbd_community_</a>
+      <a data-fb target="_blank" rel="noopener">Facebook</a>
+    </p>
+    <p class="opacity-70">© <span id="year"></span> Featherlight BD</p>
+  </div>
+</footer>
+
+<dialog id="piece" aria-labelledby="mTitle">
+  <div class="grid md:grid-cols-2">
+    <img id="mImg" alt="" class="w-full aspect-[4/5] object-cover">
+    <div class="p-6 space-y-4">
+      <form method="dialog" class="text-right"><button class="underline text-sm">Close</button></form>
+      <h3 id="mTitle" class="wide text-2xl font-extrabold"></h3>
+      <div id="mBadge"></div>
+      <p id="mNote"></p>
+      <p id="mFabric" class="text-sm border-t border-line pt-4"></p>
+      <a class="btn solid w-full text-center" data-ig target="_blank" rel="noopener">Order via Instagram DM</a>
+      <button class="btn w-full" id="mFb">Order via Facebook</button>
+      <div id="fbHelp" class="hidden space-y-2">
+        <textarea id="fbMsg" class="field" rows="3" aria-label="Order message"></textarea>
+        <button class="btn solid" onclick="copy(fbMsg.value,this)">Copy message</button>
+        <a class="btn" data-fb target="_blank" rel="noopener">Open Facebook</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="chooser" class="!w-[min(92vw,22rem)]" aria-label="Choose where to order">
+  <div class="p-6 space-y-3">
+    <p class="font-bold">Where would you like to message us?</p>
+    <a class="btn solid w-full text-center" data-ig target="_blank" rel="noopener">Instagram</a>
+    <a class="btn w-full text-center" data-fb target="_blank" rel="noopener">Facebook</a>
+    <form method="dialog"><button class="underline text-sm">Close</button></form>
+  </div>
+</dialog>
+
+<script>
+/* ===== EDIT HERE ===== */
+const INSTAGRAM = "https://instagram.com/featherlight_bd";
+const FACEBOOK  = "https://facebook.com/YOUR_PAGE"; // replace with your real page link
+const ph = (text, w = 800, h = 1000, bg = "2b2b2b") => `https://placehold.co/${w}x${h}/${bg}/FAF9F6?text=${encodeURIComponent(text)}`;
+const HERO = ph("Hero model shot", 1600, 1000, "111111");
+
+// status: "in-stock" or "stock-out". img: swap ph(...) for "your-photo-url"
+const CATALOG = [
+  {name:"Monsoon Graphic Tee", status:"in-stock",   img:ph("Monsoon Tee"),     note:"Rain-day mood, relaxed fit.", fabric:"Add fabric and print details here."},
+  {name:"Old Town Tee",        status:"stock-out",   img:ph("Old Town Tee"),    note:"City streets on soft black.", fabric:"Add fabric and print details here."},
+  {name:"Night Shift Hoodie",  status:"in-stock",img:ph("Night Hoodie"),    note:"Roomy layer for winter adda.", fabric:"Add fabric and weight here."},
+  {name:"Fog Fleece Sweatshirt",status:"in-stock",img:ph("Fog Fleece"),      note:"Quiet, soft and easy.", fabric:"Add fabric and weight here."},
+  {name:"Plain Black Tee",     status:"in-stock", img:ph("Black Tee"),       note:"The one that goes with everything.", fabric:"Add fabric details here."},
+  {name:"Off-White Tee",       status:"in-stock", img:ph("Off-White Tee"),   note:"Clean and unfussy.", fabric:"Add fabric details here."},
+  {name:"Crimson Mark Tee",    status:"stock-out",   img:ph("Crimson Tee"),     note:"A small hit of red.", fabric:"Add fabric and print details here."},
+  {name:"Campus Zip Hoodie",   status:"stock-out",img:ph("Zip Hoodie"),      note:"Lecture hall to tong stall.", fabric:"Add fabric and weight here."}
+];
+// Replace each with a real photo URL
+const GALLERY = ["Customer photo","Fit check","Packaging","Behind the scenes","Fit check 2","Heat press"].map(t => ({img:ph(t,600,750), alt:t}));
+// Worked With: replace each ph(...) with your own photo link or file name, e.g. "work1.jpg"
+const WORKED = [
+  {img: ph("Photo 1",600,750), alt:"Worked with 1"},
+  {img: ph("Photo 2",600,750), alt:"Worked with 2"},
+  {img: ph("Photo 3",600,750), alt:"Worked with 3"},
+  {img: ph("Photo 4",600,750), alt:"Worked with 4"},
+  {img: ph("Photo 5",600,750), alt:"Worked with 5"}
+];
+/* ===================== */
+
+const $ = id => document.getElementById(id);
+$("hero").src = HERO;
+$("year").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-ig]").forEach(a => a.href = INSTAGRAM);
+document.querySelectorAll("[data-fb]").forEach(a => a.href = FACEBOOK);
+
+const badge = s => s === "in-stock"
+  ? `<span class="inline-block rounded-full bg-green-900 text-white text-xs px-3 py-1">In Stock</span>`
+  : `<span class="inline-block rounded-full border border-crimson text-crimson text-xs px-3 py-1">Stock Out</span>`;
+
+let status = "all";
+function render() {
+  const list = CATALOG.filter(p => (status === "all" || p.status === status));
+  $("grid").innerHTML = list.map(p => `
+    <button class="group text-left" data-i="${CATALOG.indexOf(p)}">
+      <div class="overflow-hidden aspect-[4/5]"><img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105"></div>
+      <h3 class="mt-3 mb-1 font-bold">${p.name}</h3>${badge(p.status)}<p class="mt-1 text-sm text-neutral-600 truncate">${p.note}</p>
+    </button>`).join("");
+  $("empty").classList.toggle("hidden", list.length > 0);
+}
+function bar(el, options, get, set) {
+  el.innerHTML = options.map(([v,l]) => `<button class="chip" data-v="${v}" aria-pressed="${v === get()}">${l}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest("[data-v]"); if (!b) return;
+    set(b.dataset.v); bar(el, options, get, set); render();
+  };
+}
+bar($("statusBar"), [["all","All Pieces"],["in-stock","In Stock"],["stock-out","Stock Out"]], () => status, v => status = v);
+render();
+
+$("grid").onclick = e => {
+  const card = e.target.closest("[data-i]"); if (!card) return;
+  const p = CATALOG[card.dataset.i];
+  $("mImg").src = p.img; $("mImg").alt = p.name;
+  $("mTitle").textContent = p.name; $("mBadge").innerHTML = badge(p.status);
+  $("mNote").textContent = p.note; $("mFabric").textContent = p.fabric;
+  $("fbMsg").value = `Hi Featherlight BD, interested in ${p.name}`;
+  $("fbHelp").classList.add("hidden");
+  $("piece").showModal();
+};
+$("mFb").onclick = () => $("fbHelp").classList.remove("hidden");
+
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch { btn.textContent = "Select the text and copy it"; }
+  setTimeout(() => btn.textContent = "Copy message", 2000);
+}
+$("bulkForm").onsubmit = e => {
+  e.preventDefault();
+  $("bulkMsg").value = "Hi Featherlight BD, bulk inquiry:\n" + [...new FormData(e.target)].map(([k,v]) => `${k}: ${v}`).join("\n");
+  $("result").classList.remove("hidden");
+};
+
+// Auto-scrolling strips: two identical copies make a seamless loop
+function scroller(strip, items) {
+  strip.innerHTML = [...items, ...items].map(g => `<img src="${g.img}" alt="${g.alt}" class="w-56 sm:w-72 aspect-[4/5] object-cover shrink-0 mr-3">`).join("");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hover = false, pos = 0, last = 0;
+  ["mouseenter","focus","touchstart"].forEach(ev => strip.addEventListener(ev, () => hover = true, {passive:true}));
+  ["mouseleave","blur","touchend","touchcancel"].forEach(ev => strip.addEventListener(ev, () => hover = false));
+  requestAnimationFrame(function tick(t) {
+    const dt = Math.min(t - last, 50); last = t;
+    if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft; // manual scroll
+    if (!still && !hover) {
+      pos += dt * 0.04;
+      const half = strip.scrollWidth / 2;
+      if (pos >= half) pos -= half;
+      strip.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  });
+}
+scroller($("workedStrip"), WORKED);
+scroller($("strip"), GALLERY);
+</script>
+</body>
+</html>
